@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "egress-dns-rebinding-shield"
+version = "0.1.0"
+description = "Audits outbound agent hostnames and resolved IPv4/IPv6 chains against RFC1918, loopback, link-local, CGNAT, and cloud metadata CIDRs while enforcing DNS TTL pinning"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+egress-dns-rebinding-shield = "egress_dns_rebinding_shield.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["egress_dns_rebinding_shield*"]
